@@ -7,6 +7,7 @@ export default defineContentScript({
     let markerA: number | null = null;
     let markerB: number | null = null;
     let isLoopEnabled = false;
+    let playbackSpeed = 1.0;
     let video: HTMLVideoElement | null = null;
     let videoFound = false;
     let ports: browser.runtime.Port[] = [];
@@ -30,6 +31,7 @@ export default defineContentScript({
         markerA,
         markerB,
         loopEnabled: isLoopEnabled,
+        speed: playbackSpeed,
         videoId,
       };
     }
@@ -46,6 +48,7 @@ export default defineContentScript({
       if (video) video.removeEventListener('timeupdate', onTimeUpdate);
       video = v;
       videoFound = true;
+      video.playbackRate = playbackSpeed;
       video.addEventListener('timeupdate', onTimeUpdate);
     }
 
@@ -76,6 +79,7 @@ export default defineContentScript({
     }
 
     function broadcastState() {
+      if (video) video.playbackRate = playbackSpeed;
       const state = getState();
       for (const port of ports) {
         try { port.postMessage(state); } catch { /* port disconnected */ }
@@ -165,6 +169,12 @@ export default defineContentScript({
         }
         case 'DELETE_LOOP': {
           deleteLoop(msg.id).then(() => broadcastLoops(port));
+          break;
+        }
+        case 'SET_SPEED': {
+          playbackSpeed = msg.speed;
+          if (video) video.playbackRate = playbackSpeed;
+          broadcastState();
           break;
         }
       }

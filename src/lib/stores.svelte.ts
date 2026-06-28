@@ -7,6 +7,7 @@ export function createLoopStore() {
   let markerA = $state<number | null>(null);
   let markerB = $state<number | null>(null);
   let loopEnabled = $state(false);
+  let speed = $state(1.0);
   let savedLoops = $state<SavedLoop[]>([]);
   let _connected = $state(false);
   let _libraryOpen = $state(false);
@@ -73,6 +74,7 @@ export function createLoopStore() {
     get markerA() { return markerA; },
     get markerB() { return markerB; },
     get loopEnabled() { return loopEnabled; },
+    get speed() { return speed; },
     get savedLoops() { return savedLoops; },
     get connected() { return _connected; },
     get libraryOpen() { return _libraryOpen; },
@@ -96,6 +98,7 @@ export function createLoopStore() {
     loadLoop(loop: SavedLoop) { send({ type: 'SET_MARKERS', markerA: loop.valA, markerB: loop.valB }); },
     saveCurrentLoop() { _showSaveDialog = true; },
     saveLoop(name: string) { send({ type: 'SAVE_LOOP', name }); },
+    setSpeed(n: number) { speed = n; send({ type: 'SET_SPEED', speed: n }); },
     deleteLoop(id: number) { send({ type: 'DELETE_LOOP', id }); },
     toggleLibrary() { _libraryOpen = !_libraryOpen; if (_libraryOpen) send({ type: 'GET_SAVED_LOOPS' }); },
     seekByClick(e: MouseEvent) {

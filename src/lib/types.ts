@@ -17,6 +17,7 @@ export interface StateUpdate {
   markerA: number | null;
   markerB: number | null;
   loopEnabled: boolean;
+  speed: number;
   videoId: string | null;
 }
 
@@ -35,4 +36,5 @@ export type PopupToContent =
   | { type: 'SET_MARKERS'; markerA: number; markerB: number }
   | { type: 'GET_SAVED_LOOPS' }
   | { type: 'SAVE_LOOP'; name: string }
-  | { type: 'DELETE_LOOP'; id: number };
+  | { type: 'DELETE_LOOP'; id: number }
+  | { type: 'SET_SPEED'; speed: number };
