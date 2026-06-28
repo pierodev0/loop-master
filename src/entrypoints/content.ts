@@ -123,9 +123,6 @@ export default defineContentScript({
             if (markerA !== null && t <= markerA) break;
             markerB = t;
           }
-          if (markerA !== null && markerB !== null && !isLoopEnabled) {
-            isLoopEnabled = true;
-          }
           broadcastState();
           break;
         }
@@ -154,7 +151,7 @@ export default defineContentScript({
         case 'SET_MARKERS': {
           markerA = msg.markerA;
           markerB = msg.markerB;
-          isLoopEnabled = true;
+          isLoopEnabled = false;
           if (video) video.currentTime = markerA;
           broadcastState();
           break;
