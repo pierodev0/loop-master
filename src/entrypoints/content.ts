@@ -117,8 +117,9 @@ export default defineContentScript({
           if (!video) break;
           const t = video.currentTime;
           if (msg.marker === 'A') {
-            if (markerB !== null && t >= markerB) break;
+            const prevDuration = (markerA !== null && markerB !== null) ? markerB - markerA : null;
             markerA = t;
+            if (prevDuration !== null) markerB = t + prevDuration;
           } else {
             if (markerA !== null && t <= markerA) break;
             markerB = t;
@@ -137,9 +138,7 @@ export default defineContentScript({
           if (markerA === null || markerB === null) break;
           isLoopEnabled = !isLoopEnabled;
           if (isLoopEnabled && video) {
-            if (video.currentTime < markerA || video.currentTime > markerB) {
-              video.currentTime = markerA;
-            }
+            video.currentTime = markerA;
           }
           broadcastState();
           break;
