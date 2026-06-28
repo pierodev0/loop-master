@@ -10,6 +10,7 @@ export function createLoopStore() {
   let savedLoops = $state<SavedLoop[]>([]);
   let _connected = $state(false);
   let _libraryOpen = $state(false);
+  let _showSaveDialog = $state(false);
   let _log = $state('');
 
   const _pct = $derived(duration > 0 ? (currentTime / duration) * 100 : 0);
@@ -75,6 +76,7 @@ export function createLoopStore() {
     get savedLoops() { return savedLoops; },
     get connected() { return _connected; },
     get libraryOpen() { return _libraryOpen; },
+    get showSaveDialog() { return _showSaveDialog; },
     get log() { return _log; },
     get pct() { return _pct; },
     get pctA() { return _pctA; },
@@ -82,6 +84,7 @@ export function createLoopStore() {
     get canLoop() { return _canLoop; },
 
     set libraryOpen(v: boolean) { _libraryOpen = v; },
+    set showSaveDialog(v: boolean) { _showSaveDialog = v; },
     set log(v: string) { _log = v; },
 
     connect,
@@ -91,7 +94,8 @@ export function createLoopStore() {
     toggleLoop() { send({ type: 'TOGGLE_LOOP' }); },
     seek(t: number) { send({ type: 'SEEK', time: t }); },
     loadLoop(loop: SavedLoop) { send({ type: 'SET_MARKERS', markerA: loop.valA, markerB: loop.valB }); },
-    saveCurrentLoop() { const name = prompt('Nombre del loop:'); if (name) send({ type: 'SAVE_LOOP', name }); },
+    saveCurrentLoop() { _showSaveDialog = true; },
+    saveLoop(name: string) { send({ type: 'SAVE_LOOP', name }); },
     deleteLoop(id: number) { send({ type: 'DELETE_LOOP', id }); },
     toggleLibrary() { _libraryOpen = !_libraryOpen; if (_libraryOpen) send({ type: 'GET_SAVED_LOOPS' }); },
     seekByClick(e: MouseEvent) {

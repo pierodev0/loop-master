@@ -6,6 +6,7 @@
   import Timeline from '@/lib/components/Timeline.svelte';
   import LoopButton from '@/lib/components/LoopButton.svelte';
   import Library from '@/lib/components/Library.svelte';
+  import SaveDialog from '@/lib/components/SaveDialog.svelte';
 
   onMount(() => store.connect());
   onDestroy(() => store.disconnect());
@@ -46,6 +47,10 @@
             {store.libraryOpen ? 'HIDE' : 'SHOW'} LIBRARY
           </button>
         </div>
+
+        <SaveDialog open={store.showSaveDialog}
+                    onsave={(name) => store.saveLoop(name)}
+                    oncancel={() => store.showSaveDialog = false} />
       </div>
     </div>
 
