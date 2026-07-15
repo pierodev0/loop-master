@@ -6,7 +6,7 @@
   } = $props();
 
   let name = $state('');
-  let inputEl: HTMLInputElement;
+  let inputEl = $state<HTMLInputElement | undefined>(undefined);
 
   $effect(() => {
     if (open) {
